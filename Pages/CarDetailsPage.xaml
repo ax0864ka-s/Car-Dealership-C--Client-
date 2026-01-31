@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.FinancingDepartmentClient.Pages.CarDetailsPage"
+             Title="Car Details">
+    <!-- ScrollView from the car's details.-->
+    <ScrollView>
+        <Grid ColumnDefinitions="Auto,*,10,180,*" RowDefinitions="200,Auto,Auto,*" Padding="20,0,20,15" Grid.Row="0">
+            <Image Source="{AppThemeBinding Light=car_icon_light.png, Dark=car_icon_dark.png}" 
+               Aspect="AspectFit"
+               HorizontalOptions="Start" 
+               VerticalOptions="Start" 
+               Margin="1,11,1,15" 
+               Grid.Column="0" 
+               Grid.Row="0"/>
+
+            <VerticalStackLayout Grid.Column="1" Grid.Row="0" Margin="0,5,10,15" VerticalOptions="Start">
+                <Label Text="{Binding Car.RegistrationNumber, StringFormat='#{0}'}"
+                            FontSize="56"
+                            FontAttributes="Bold"
+                            Margin="30,3,0,0"
+                            TextDecorations="Underline"
+                            x:Name="NameLabel"
+                            IsVisible="True"/>
+            </VerticalStackLayout>
+
+            <Line Stroke="Black"
+              X2="{Binding Width, Source={RelativeSource Self}}"
+              HorizontalOptions="Fill"
+              StrokeThickness="3"
+              Grid.ColumnSpan="5"
+              Grid.Row="1"/>
+
+            <VerticalStackLayout HorizontalOptions="Fill" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="2" Margin="0,8,10,30">
+                <Label Text="Make"
+                    FontSize="14"
+                    FontAttributes="None"
+                    Margin="4,0,0,0"
+                    HorizontalOptions="Start"/>
+                <Entry Text="{Binding Car.Make, TargetNullValue='N/A', FallbackValue='N/A'}"
+                    FontSize="18"
+                    FontAttributes="None"
+                    Margin="0,3,0,0"
+                    IsReadOnly="True"
+                    HorizontalOptions="Fill"
+                    x:Name="MakeEntry"/>
+
+                <Label Text="Model"
+                    FontSize="14"
+                    FontAttributes="None"
+                    Margin="4,12,0,0"
+                    HorizontalOptions="Start"/>
+                <Entry Text="{Binding Car.Model, TargetNullValue='N/A', FallbackValue='N/A'}"
+                    FontSize="18"
+                    FontAttributes="None"
+                    Margin="0,3,0,0"
+                    IsReadOnly="True"
+                    HorizontalOptions="Fill"
+                    x:Name="ModelEntry"/>
+
+                <Label Text="Price"
+                    FontSize="14"
+                    FontAttributes="None"
+                    Margin="4,12,0,0"
+                    HorizontalOptions="Start"/>
+                <Entry Text="{Binding Car.Price, TargetNullValue='N/A', FallbackValue='N/A'}"
+                    FontSize="18"
+                    FontAttributes="None"
+                    Margin="0,3,0,0"
+                    IsReadOnly="True"
+                    HorizontalOptions="Fill"
+                    x:Name="PriceEntry"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout HorizontalOptions="Fill" Grid.Column="3" Grid.ColumnSpan="2" Grid.Row="2" Margin="0,8,10,30">
+                <Label Text="Finance agreement"
+                       FontSize="16"
+                       FontAttributes="None"
+                       Margin="4,0,0,0"
+                       HorizontalOptions="Start"/>
+                <Entry x:Name="FinancingAgreementNumberEntry"
+                       Text="{Binding FinanceAgreement.FinancingNumber, TargetNullValue='No Agreement', FallbackValue='No Agreement'}"
+                       FontSize="18"
+                       FontAttributes="None"
+                       Margin="0,0,0,0"
+                       IsReadOnly="True"
+                       HorizontalOptions="Fill"/>
+            </VerticalStackLayout>
+
+            <Button Text="Back"
+                    Command="{Binding GoBackCommand}"
+                    BackgroundColor="{AppThemeBinding Light=WhiteSmoke, Dark=WhiteSmoke}"
+                    BorderWidth="{AppThemeBinding Light=1, Dark=0}"
+                    BorderColor="{AppThemeBinding Light=Black, Dark=Transparent}"
+                    TextColor="{AppThemeBinding Light=Black, Dark=Black}"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    Padding="35,15,35,15"
+                    Grid.Column="0"
+                    Grid.Row="3"
+                    VerticalOptions="End"
+                    HorizontalOptions="Start"/>
+        </Grid>
+    </ScrollView>
+</ContentPage>

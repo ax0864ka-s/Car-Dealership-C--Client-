@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             x:Class="Informatics.FinancingDepartmentClient.Pages.CustomerDetailsPage"
+             Title="Viewing Customer Profile:">
+    <!-- ScrollView from the Customer's details.-->
+    <ScrollView>
+        <Grid ColumnDefinitions="Auto,*,*,*,*" RowDefinitions="160,Auto,Auto,*" Padding="20,0,20,15">
+            <Image Source="{AppThemeBinding Light=default_pfp_light.png, Dark=default_pfp_dark.png}" 
+                   Aspect="AspectFit"
+                   HorizontalOptions="Start" 
+                   VerticalOptions="Start" 
+                   Margin="1,11,1,15" 
+                   Grid.Column="0" 
+                   Grid.Row="0"/>
+
+            <VerticalStackLayout Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="0" Margin="0,0,0,15" VerticalOptions="Start">
+                <Label Text="{Binding Customer.Name}"
+                            FontSize="40"
+                            FontAttributes="Bold"
+                            Margin="30,3,0,0"
+                            TextDecorations="Underline"
+                            x:Name="NameLabel"
+                            IsVisible="True"/>
+
+                <Grid ColumnDefinitions="*,*,*">
+                    <VerticalStackLayout Grid.Column="0">
+                        <Label Text="Age"
+                                FontSize="18"
+                                FontAttributes="None"
+                                HorizontalOptions="Start"
+                                Margin="34,10,0,0"/>
+                        <Entry Text="{Binding Customer.Age}"
+                                FontSize="21"
+                                FontAttributes="None"
+                                Margin="30,2,0,0"
+                                HorizontalOptions="Fill"
+                                IsReadOnly="True"
+                                x:Name="AgeEntry"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Grid.ColumnSpan="2">
+                        <Label Text="Phone"
+                                    FontSize="18"
+                                    FontAttributes="None"
+                                    Margin="34,10,0,0"/>
+                        <Entry Text="{Binding Customer.PhoneNumber, TargetNullValue='N/A', FallbackValue='N/A'}"
+                                    FontSize="21"
+                                    FontAttributes="None"
+                                    Margin="30,2,0,0"
+                                    IsReadOnly="True"
+                                    x:Name="PhoneNumberEntry"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+            
+            <Line Stroke="Black"
+                  X2="{Binding Width, Source={RelativeSource Self}}"
+                  HorizontalOptions="Fill"
+                  StrokeThickness="3"
+                  Grid.ColumnSpan="5"
+                  Grid.Row="1"/>
+
+            <VerticalStackLayout HorizontalOptions="Fill" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="2" Margin="0,8,10,40">
+                <Label Text="Customer Number"
+                        FontSize="16"
+                        FontAttributes="None"
+                        Margin="4,0,0,0"
+                        HorizontalOptions="Start"/>
+                <Entry Text="{Binding Customer.Number}"
+                        FontSize="20"
+                        FontAttributes="None"
+                        Margin="0,3,0,0"
+                        IsReadOnly="True"
+                        HorizontalOptions="Fill"
+                        x:Name="NumberEntry"/>
+
+                <Label Text="Salary (&#x24;)"
+                        FontSize="16"
+                        FontAttributes="None"
+                        Margin="4,12,0,0"
+                        HorizontalOptions="Start"/>
+                <Entry Text="{Binding Customer.Salary, TargetNullValue='N/A', FallbackValue='N/A'}"
+                        FontSize="20"
+                        FontAttributes="None"
+                        Margin="0,3,0,0"
+                        IsReadOnly="True"
+                        HorizontalOptions="Fill"
+                        x:Name="SalaryEntry"/>
+
+                <Label Text="Debt (&#x24;)"
+                        FontSize="16"
+                        FontAttributes="None"
+                        Margin="4,12,0,0"
+                        HorizontalOptions="Start"/>
+                <Entry Text="{Binding Customer.Debt}"
+                        FontSize="20"
+                        FontAttributes="None"
+                        Margin="0,3,0,0"
+                        IsReadOnly="True"
+                        HorizontalOptions="Fill"
+                        x:Name="DebtEntry"/>
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,*"
+                  Grid.Row="2"
+                  Grid.Column="2"
+                  Grid.ColumnSpan="3"
+                  Margin="10,8,0,40"
+                  ColumnSpacing="10"
+                  VerticalOptions="Fill">
+                
+                <Label Text="Finance agreements:"
+                       Grid.Column="0"
+                       Grid.Row="0"
+                       FontSize="16"
+                       FontAttributes="None"
+                       Margin="4,0,0,5"
+                       HorizontalOptions="Start"/>
+
+                <Label Text="Cars:"
+                       Grid.Column="1"
+                       Grid.Row="0"
+                       FontSize="16"
+                       FontAttributes="None"
+                       Margin="4,0,0,5"
+                       HorizontalOptions="Start"/>
+
+                <!-- For the Customer's agreements:-->
+                <CollectionView x:Name="FinanceAgreementsCollectionView" 
+                     ItemsSource="{Binding Customer.FinanceAgreements}"
+                     SelectionMode="Single"
+                     VerticalOptions="Start"
+                     ItemsUpdatingScrollMode="KeepItemsInView"
+                     Grid.Column="0"
+                     Grid.Row="1">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="10" ColumnSpacing="120" ColumnDefinitions="*" RowDefinitions="Auto,Auto" >
+                                <!-- Label for the FinanceAgreement Number -->
+                                <Label Grid.Column="0" Text="{Binding FinancingNumber, StringFormat='Agreement: #{0}'}" FontSize="20" FontAttributes="Bold"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                    <!-- CollectionView's EmptyView -->
+                    <CollectionView.EmptyView>
+                        <Label Text="Customer has no finance agreements."
+                               FontSize="17"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               Padding="15,7,0,7"/>
+                    </CollectionView.EmptyView>
+                </CollectionView>
+                
+                <!-- For Customer's agreement's cars -->
+                <CollectionView x:Name="CarsCollectionView" 
+                     ItemsSource="{Binding Cars}"
+                     BindingContext="{Binding SelectedItem, Source={x:Reference FinanceAgreementsCollectionView}}"
+                     SelectionMode="Single"
+                     VerticalOptions="Start"
+                     ItemsUpdatingScrollMode="KeepItemsInView"
+                     Grid.Column="1"
+                     Grid.Row="1">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="10"  ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" >
+                                <!-- Label for the Cars's Registration Number -->
+                                <Label Grid.Column="0" Text="{Binding RegistrationNumber, StringFormat='#{0}:'}" FontSize="17" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                                <!-- Label for the Car's Make-->
+                                <Label Grid.Column="1" Text="{Binding Make}" FontSize="17" FontAttributes="Bold" HorizontalTextAlignment="Start"/>
+                                
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                    <!-- CollectionView's EmptyView -->
+                    <CollectionView.EmptyView>
+                        <Label Text="Please select a finance agreement from the list."
+                               FontSize="17"
+                               Padding="15,7,0,7"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                     Binding="{Binding SelectedItem, Source={x:Reference FinanceAgreementsCollectionView}}"
+                                     Value="{x:Null}">
+                                    <Setter Property="Text"
+                                    Value="Please select a finance agreement from the list." />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label"
+                                     Binding="{Binding SelectedItem.Cars.Count, Source={x:Reference FinanceAgreementsCollectionView}}"
+                                     Value="0">
+                                    <Setter Property="Text"
+                                    Value="The selected finance agreement has no cars." />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </CollectionView.EmptyView>
+                </CollectionView>
+            </Grid>
+
+
+            <Button Text="Back"
+                    Command="{Binding GoBackCommand}"
+                    BackgroundColor="{AppThemeBinding Light=WhiteSmoke, Dark=WhiteSmoke}"
+                    BorderWidth="{AppThemeBinding Light=1, Dark=0}"
+                    BorderColor="{AppThemeBinding Light=Black, Dark=Transparent}"
+                    TextColor="{AppThemeBinding Light=Black, Dark=Black}"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    Padding="35,15,35,15"
+                    Grid.Column="0"
+                    Grid.Row="3"
+                    VerticalOptions="End"
+                    HorizontalOptions="Start"/>
+        </Grid>
+    </ScrollView>
+</ContentPage>

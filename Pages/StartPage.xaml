@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.FinancingDepartmentClient.Pages.StartPage"
+             Shell.NavBarIsVisible="False">
+    <Grid ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*" RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*">
+        <Image Source="start_background.png" 
+               Grid.ColumnSpan="20" 
+               Grid.RowSpan="20"
+               Aspect="Fill"/>
+        <BoxView Grid.ColumnSpan="20" 
+                 Grid.RowSpan="20"
+                 Opacity="0.3"
+                 BackgroundColor="Black"/>
+        <Border Grid.Column="10" 
+                Grid.ColumnSpan="9" 
+                Grid.RowSpan="20"
+                StrokeThickness="1"
+                Stroke="{AppThemeBinding Light=Black, Dark=White}"
+                BackgroundColor="{AppThemeBinding Light=#e0dcf7, Dark=#2f266e}">
+
+            <VerticalStackLayout>
+                <Label Text="Welcome!"
+                       FontSize="Header"
+                       FontAttributes="Bold"
+                       FontAutoScalingEnabled="False"
+                       HorizontalOptions="Center"/>
+                <Label Text="To the financing department client"
+                       FontSize="Medium"
+                       FontAttributes="Italic"
+                       HorizontalOptions="Center"/>
+                <VerticalStackLayout Padding="30,0,30,0" Margin="0,40,0,0" Spacing="20">
+                    <Button Text="Customers"
+                            TextColor="White"
+                            BorderColor="Black"
+                            BorderWidth="2"
+                            FontSize="Large"
+                            Command="{Binding OpenCustomersCommand}"/>
+                    <Button Text="Cars"
+                            TextColor="White"
+                            BorderColor="Black"
+                            BorderWidth="2"
+                            FontSize="Large"
+                            Command="{Binding OpenCarsCommand}"/>
+                    <Button Text="Finance Agreements"
+                            TextColor="White"
+                            BorderColor="Black"
+                            BorderWidth="2"
+                            FontSize="Large"
+                            Command="{Binding OpenFinanceAgreementsCommand}"/>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+        <!--
+        <Border
+            Grid.Column="8"
+            Grid.ColumnSpan="4"
+            Grid.Row="7"
+            Grid.RowSpan="5"
+            StrokeThickness="1"
+            BackgroundColor="{AppThemeBinding Light=#e3e3e3, Dark=#1c1c1c}"
+            Opacity="0.9"
+            IsVisible="{Binding IsLoading}">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="15,15,15,15" />
+            </Border.StrokeShape>
+            <ActivityIndicator IsRunning="True" VerticalOptions="Fill" HorizontalOptions="Fill" Scale="2"/>
+        </Border>
+        -->
+    </Grid>
+</ContentPage>

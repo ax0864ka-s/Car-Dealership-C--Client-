@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.FinancingDepartmentClient.Pages.FinanceAgreementPage"
+             xmlns:ress="clr-namespace:Informatics.FinancingDepartmentClient.Resources.Localizations"
+             Title="Finance Agreements">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem IconImageSource="{AppThemeBinding Light='refresh_light.png', Dark='refresh_dark.png'}" Command="{Binding RefreshCommand}"/>
+    </ContentPage.ToolbarItems>
+    
+    <ScrollView>
+        <VerticalStackLayout Padding="15"
+                             Spacing="10"
+            VerticalOptions="Fill">
+            <!-- Labels for the Titles -->
+            <Grid Padding="10"
+                ColumnSpacing="30"
+                ColumnDefinitions="*,*,*,*,*"
+                RowDefinitions="Auto"
+                  Margin="0,0,0,-10"
+                  BackgroundColor="{AppThemeBinding Light=#b3b3b3, Dark=#443b61}">
+                <Label Grid.Column="0"
+                    Text="Financing No"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextDecorations="Underline"
+                    HorizontalOptions="Center"/>
+                <Label Grid.Column="1"
+                    Text="Interest Rate"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextDecorations="Underline"
+                    HorizontalOptions="Center"/>
+                <Label Grid.Column="2"
+                    Text="Due Date"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextDecorations="Underline"
+                    HorizontalOptions="Center"/>
+                <Label Grid.Column="3"
+                    Text="Total Amount"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextDecorations="Underline"
+                    HorizontalOptions="Center"/>
+                <Label Grid.Column="4"
+                    Text="Customer"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextDecorations="Underline"
+                    HorizontalOptions="Center"/>
+            </Grid>
+
+            <!-- CollectionView for the List of Finance Agreements-->
+            <CollectionView x:Name="FinanceAgreementsCollectionView"
+                        ItemsSource="{Binding FinanceAgreements}"
+                        SelectionMode="Single"
+                        VerticalOptions="FillAndExpand"
+                        ItemsUpdatingScrollMode="KeepItemsInView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="10"
+                            ColumnSpacing="30"
+                            ColumnDefinitions="*,*,*,*,*"
+                            RowDefinitions="Auto,Auto">
+                            <!-- Label for the Finance Agreement Number -->
+                            <Label Grid.Column="0"
+                                Text="{Binding FinancingNumber, StringFormat='#{0}'}"
+                                FontSize="20"
+                                FontAttributes="Bold"
+                                HorizontalOptions="Center"/>
+                            <!-- Label for the Interest Rate -->
+                            <Label Grid.Column="1"
+                                Text="{Binding InterestRate, TargetNullValue='N/A', FallbackValue='N/A', StringFormat='{0:N2}%'}"
+                                FontSize="20"
+                                HorizontalOptions="Center"/>
+                            <!-- Label for the Last Pay Date -->
+                            <Label Grid.Column="2"
+                                Text="{Binding LastPaymentDate, TargetNullValue='None', FallbackValue='None', StringFormat='{0:yyyy/MM/dd}'}"
+                                FontSize="20"
+                                HorizontalOptions="Center"/>
+                            <!-- Label for the Total Pay Amount -->
+                            <Label Grid.Column="3"
+                                Text="{Binding TotalPaymentAmount, TargetNullValue='N/A', FallbackValue='N/A', StringFormat='{0:C}'}"
+                                FontSize="20"
+                                HorizontalOptions="Center"/>
+                            <!-- Label for the Customer's Number -->
+                            <Label Grid.Column="4"
+                                Text="{Binding Customer.Name}"
+                                FontSize="20"
+                                HorizontalOptions="Center"/>
+
+                            <!-- Gesture for clicking on a FinanceAgreement -->
+                            <Grid.GestureRecognizers>
+                                <!--TapGestureRecognizer Tapped="OnFinanceAgreementTapped"/-->
+                                <TapGestureRecognizer Command="{Binding Path=BindingContext.OpenFinanceAgreementDetailsCommand,
+                                                                         Source={x:Reference FinanceAgreementsCollectionView}}"
+                                    CommandParameter="{Binding Id}"/>
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <!-- CollectionView's EmptyView -->
+                <CollectionView.EmptyView>
+                    <Label Text="No Finance Agreements found"
+                        FontSize="20"
+                        FontAttributes="Italic"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Padding="15,7,0,7"/>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

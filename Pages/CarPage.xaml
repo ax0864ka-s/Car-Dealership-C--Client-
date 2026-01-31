@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.FinancingDepartmentClient.Pages.CarPage"
+             Title="Cars">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem IconImageSource="{AppThemeBinding Light='refresh_light.png', Dark='refresh_dark.png'}" Command="{Binding RefreshCommand}"/>
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15"
+            Spacing="10"
+            VerticalOptions="Fill">
+
+            <!-- Labels for the Titles -->
+            <Grid Padding="10"
+                    ColumnSpacing="30"
+                    ColumnDefinitions="*,*,*,*"
+                    RowDefinitions="Auto"
+                    Margin="0,0,0,-10"
+                    BackgroundColor="{AppThemeBinding Light=#b3b3b3, Dark=#443b61}">
+                <Label Grid.Column="0"
+                        Text="Registration No."
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextDecorations="Underline"
+                        HorizontalOptions="Center"/>
+                <Label Grid.Column="1"
+                        Text="Make"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextDecorations="Underline"
+                        HorizontalOptions="Center"/>
+                <Label Grid.Column="2"
+                        Text="Model"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextDecorations="Underline"
+                        HorizontalOptions="Center"/>
+                <Label Grid.Column="3"
+                        Text="Price"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextDecorations="Underline"
+                        HorizontalOptions="Center"/>
+            </Grid>
+
+            <!-- CollectionView for Car List -->
+            <CollectionView x:Name="CarsCollectionView"
+                        ItemsSource="{Binding Cars}"
+                        SelectionMode="Single"
+                        VerticalOptions="FillAndExpand"
+                        ItemsUpdatingScrollMode="KeepItemsInView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="10"
+                          ColumnSpacing="20"
+                          ColumnDefinitions="*,*,*,*"
+                          RowDefinitions="Auto,Auto">
+
+                            <!-- Car Registration Number -->
+                            <Label Grid.Column="0"
+                               Text="{Binding RegistrationNumber}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"/>
+
+                            <!-- Car Make -->
+                            <Label Grid.Column="1"
+                               Text="{Binding Make, TargetNullValue='N/A', FallbackValue='N/A'}"
+                               FontSize="18"
+                               HorizontalOptions="Center"/>
+
+                            <!-- Car Model -->
+                            <Label Grid.Column="2"
+                               Text="{Binding Model, TargetNullValue='N/A', FallbackValue='N/A'}"
+                               FontSize="18"
+                               HorizontalOptions="Center"/>
+
+                            <!-- Car Price -->
+                            <Label Grid.Column="3"
+                               Text="{Binding Price, TargetNullValue='N/A', FallbackValue='N/A', StringFormat='{0:C}'}"
+                               FontSize="18"
+                               HorizontalOptions="Center"/>
+
+                            <!-- Gesture Recognizer for Selecting Car -->
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Path=BindingContext.OpenCarDetailsCommand, 
+                                                                        Source={x:Reference CarsCollectionView}}"
+                                                  CommandParameter="{Binding Id}"/>
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <!-- Empty View -->
+                <CollectionView.EmptyView>
+                    <Label Text="No cars found."
+                       FontSize="20"
+                       FontAttributes="Italic"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Padding="15,7,0,7"/>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             x:Class="Informatics.FinancingDepartmentClient.Pages.FinanceAgreementDetailsPage"
+             Title="Viewing Finance Agreement:">
+    <!-- ScrollView from the Finance Agreement's details.-->
+    <ScrollView>
+        <Grid ColumnDefinitions="Auto,*,*,*,*" RowDefinitions="160,Auto,Auto,*" Padding="20,0,20,15">
+            <Image Source="{AppThemeBinding Light=agreement_icon_light.png, Dark=agreement_icon_dark.png}" 
+                   Aspect="AspectFit"
+                   HorizontalOptions="Start" 
+                   VerticalOptions="Start" 
+                   Margin="1,11,1,15" 
+                   Grid.Column="0" 
+                   Grid.Row="0"/>
+
+            <VerticalStackLayout Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="0" Margin="0,0,0,15" VerticalOptions="Start">
+                <Label Text="{Binding FinanceAgreement.FinancingNumber, StringFormat='#{0}'}"
+                       FontSize="40"
+                       FontAttributes="Bold"
+                       Margin="30,3,0,0"
+                       TextDecorations="Underline"
+                       x:Name="NameLabel"
+                       IsVisible="True"/>
+
+                <Grid ColumnDefinitions="*,*,*">
+                    <VerticalStackLayout Grid.Column="0" Grid.ColumnSpan="2">
+                        <Label Text="Total Amount (&#x24;)"
+                                FontSize="18"
+                                FontAttributes="None"
+                                HorizontalOptions="Start"
+                                Margin="34,10,0,0"/>
+                        <Entry Text="{Binding FinanceAgreement.TotalPaymentAmount, TargetNullValue='N/A', FallbackValue='N/A'}"
+                                FontSize="21"
+                                FontAttributes="None"
+                                Margin="30,2,0,0"
+                                HorizontalOptions="Fill"
+                                IsReadOnly="True"
+                                x:Name="TotalAmountEntry"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2" Grid.ColumnSpan="1">
+                        <Label Text="Interest (%)"
+                                    FontSize="18"
+                                    FontAttributes="None"
+                                    Margin="34,10,0,0"/>
+                        <Entry Text="{Binding FinanceAgreement.InterestRate, TargetNullValue='N/A', FallbackValue='N/A'}"
+                                    FontSize="21"
+                                    FontAttributes="None"
+                                    Margin="30,2,0,0"
+                                    IsReadOnly="True"
+                                    x:Name="InterestRateEntry"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+
+            <Line Stroke="Black"
+                  X2="{Binding Width, Source={RelativeSource Self}}"
+                  HorizontalOptions="Fill"
+                  StrokeThickness="3"
+                  Grid.ColumnSpan="5"
+                  Grid.Row="1"/>
+
+            <Grid ColumnDefinitions="*,*,*,*,*,*,*,*,*,*" RowDefinitions="*"
+                  HorizontalOptions="Fill" Grid.Column="0" Grid.ColumnSpan="5" Grid.Row="2" Margin="0,8,10,40" ColumnSpacing="40">
+
+                <VerticalStackLayout HorizontalOptions="Fill" Grid.Column="0" Grid.ColumnSpan="4">
+                    <Label Text="Due Date"
+                        FontSize="16"
+                        FontAttributes="None"
+                        Margin="4,0,0,0"
+                        HorizontalOptions="Start"/>
+                    <DatePicker Date="{Binding FinanceAgreement.LastPaymentDate, Mode=TwoWay}"
+                        FontSize="20"
+                        Margin="0,3,0,0"
+                        HorizontalOptions="Fill"
+                        IsEnabled="False"
+                        TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                        x:Name="LastPaymentDateDatePicker"/>
+
+                    <Label Text="Monthly Payment Amount (&#x24;)"
+                        FontSize="16"
+                        FontAttributes="None"
+                        Margin="4,12,0,0"
+                        HorizontalOptions="Start"/>
+                    <Entry Text="{Binding FinanceAgreement.MonthlyPaymentAmount}"
+                        FontSize="20"
+                        FontAttributes="None"
+                        Margin="0,3,0,0"
+                        IsReadOnly="True"
+                        HorizontalOptions="Fill"
+                        x:Name="MonthlyPaymentAmountEntry"/>
+
+                    <Label Text="Customer"
+                        FontSize="16"
+                        FontAttributes="None"
+                        Margin="4,12,0,0"
+                        HorizontalOptions="Start"/>
+                    <Entry Text="{Binding Customer.Name}"
+                        FontSize="20"
+                        FontAttributes="None"
+                        Margin="0,3,0,0"
+                        IsReadOnly="True"
+                        HorizontalOptions="Fill"/>
+                </VerticalStackLayout>
+
+                <!-- For Customer's agreement's cars -->
+                <VerticalStackLayout Grid.Column="4" Grid.ColumnSpan="6">
+                    <Label Text="Current cars:"
+                       FontSize="16"
+                       FontAttributes="None"
+                       Margin="4,0,0,3"
+                       HorizontalOptions="Start"/>
+                    
+                    <CollectionView x:Name="CurrentCarsList" 
+                     ItemsSource="{Binding FinanceAgreement.Cars}"
+                     SelectionMode="Single"
+                     VerticalOptions="Start"
+                     ItemsUpdatingScrollMode="KeepItemsInView">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Padding="10"  ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" >
+                                    <!-- Label for the Cars's Registration Number -->
+                                    <Label Grid.Column="0" Text="{Binding RegistrationNumber, StringFormat='#{0}:'}" FontSize="17" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                                    <!-- Label for the Car's Make-->
+                                    <Label Grid.Column="1" Text="{Binding Make}" FontSize="17" FontAttributes="Bold" HorizontalTextAlignment="Start"/>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                        <!-- CollectionView's EmptyView -->
+                        <CollectionView.EmptyView>
+                            <Label Text="Agreement has no cars."
+                               FontSize="17"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               Padding="15,7,0,7"/>
+                        </CollectionView.EmptyView>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Grid>
+
+
+            <Button Text="Back"
+                    Command="{Binding GoBackCommand}"
+                    BackgroundColor="{AppThemeBinding Light=WhiteSmoke, Dark=WhiteSmoke}"
+                    BorderWidth="{AppThemeBinding Light=1, Dark=0}"
+                    BorderColor="{AppThemeBinding Light=Black, Dark=Transparent}"
+                    TextColor="{AppThemeBinding Light=Black, Dark=Black}"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    Padding="35,15,35,15"
+                    Grid.Column="0"
+                    Grid.Row="3"
+                    VerticalOptions="End"
+                    HorizontalOptions="Start"/>
+        </Grid>
+    </ScrollView>
+</ContentPage>

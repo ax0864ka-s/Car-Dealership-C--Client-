@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Informatics.FinancingDepartmentClient.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:ndtp="clr-namespace:Maui.NullableDateTimePicker;assembly=Maui.NullableDateTimePicker"
+    xmlns:local="clr-namespace:Informatics.FinancingDepartmentClient"
+    xmlns:pageView="clr-namespace:Informatics.FinancingDepartmentClient.Pages"
+    Shell.FlyoutBehavior="Flyout"
+    Title="Financing Program">
+
+    <Shell.Resources>
+        <!-- Define light and dark theme colors -->
+        <Style TargetType="CollectionView">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <Setter.Value>
+                    <VisualStateGroupList>
+                        <VisualStateGroup Name="CommonStates">
+                            <VisualState Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#ebebeb, Dark=#3b3a42}"/>
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ndtp:NullableDateTimePickerEntry">
+            <Setter Property="PlaceholderColor">
+                <Setter.Value>
+                    <AppThemeBinding Light="#171717"
+                         Dark="#f2f2f2" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="Entry">
+            <Setter Property="BackgroundColor">
+                <Setter.Value>
+                    <AppThemeBinding Light="White"
+                                 Dark="#575757" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="PlaceholderColor">
+                <Setter.Value>
+                    <AppThemeBinding Light="#1c1c1c"
+                                 Dark="#e8e8e8" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="TextColor">
+                <Setter.Value>
+                    <AppThemeBinding Light="Black"
+                     Dark="White" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ndtp:NullableDateTimePicker">
+            <Setter Property="BackgroundColor">
+                <Setter.Value>
+                    <AppThemeBinding Light="White"
+                         Dark="#575757" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="TextColor">
+                <Setter.Value>
+                    <AppThemeBinding Light="Black"
+             Dark="White" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="IconBackgroundColor">
+                <Setter.Value>
+                    <AppThemeBinding Light="#f0f0f0"
+             Dark="#575757" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Shell.Resources>
+
+    <FlyoutItem Title="Start"
+            FlyoutItemIsVisible="False">
+        <ShellContent ContentTemplate="{DataTemplate pageView:StartPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Customers" Route="customerspage">
+        <ShellContent ContentTemplate="{DataTemplate pageView:CustomersPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Cars" Route="carspage">
+        <ShellContent ContentTemplate="{DataTemplate pageView:CarPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Finance Agreements" Route="financeagreementspage">
+        <ShellContent ContentTemplate="{DataTemplate pageView:FinanceAgreementPage}" />
+    </FlyoutItem>
+</Shell>
